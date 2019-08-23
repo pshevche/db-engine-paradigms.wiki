@@ -1,5 +1,3 @@
-
-## Common Errors
 1. **_what():  Could not create dir 'cached': db-engine-paradigms/../data//cached/_**  
 This error always occurs when the data is loaded for the first time. Just start the program again.
 
