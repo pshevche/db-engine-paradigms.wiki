@@ -1,6 +1,6 @@
-## Code Structure
-In the following, we outline the code structure and explain the functionality of the key components.
+In the following, we provide an overview of the project's source code, as well as suggest fixes for some common errors.
 
+## Code Structure
 ### Entry Point
 **src/hybrid/run.cpp**: this is the entry point for the experiments. To evaluate additional queries, add them to: `::unordered_set<std::string> q = {"1h",  "1v",  "1hv", "6h",  "6v", "6hv", "18h", "18v", "18hv"};`. This program will firstly compile the API header used by the Hyper code. Then, for each query it will compile the LLVM code if necessary, and run selected queries.
 
