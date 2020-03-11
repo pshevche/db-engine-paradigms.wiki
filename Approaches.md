@@ -33,5 +33,6 @@ disadvantages
 * Transfer of result from one paradigm to another is problematic as the formats have to be changed
 * Queries without pipeline-breakers cannot stream results
 * pre-compiled headers process in a column-oriented and compiled executes in tuple-at-a-time, this conversion is again problematic
+* requires the complete data to be produced by pre-compiled headers to feed into compiled execution
 
 
