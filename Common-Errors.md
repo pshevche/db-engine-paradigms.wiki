@@ -19,3 +19,17 @@ This error usually happens, if a symbol with the given name can't be found in a 
 4. **_error: PCH file was compiled for the target CPU XY but the current translation unit is being compiled for target YZ_**  
 The reason behind this error is that the API header and the source code were compiled with different compiler settings. Make sure that the compilation flags in _compilation\_engine.cpp:precompileAPIHeader_, _compilation\_engine.cpp:compileQueryCPP_ and _compilation\_engine.cpp:linkQueryLib_ are the same. Once fixed, remove the pre-compiled header and re-run the program.  
 Alternatively, this issue can occur if you copy the code to a remote machine together with the pre-compiled header. If the architectures of your and remote machines are different, you can observe such error. In this case, just remove the pre-compiled header at remote and re-run the evaluation.
+
+5. ==26396==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 61 byte(s) in 1 object(s) allocated from:
+    #0 0x688bd0 in __interceptor_realloc (/home/gurumurt/Student-Files/hiwi/db-engine-paradigms/run_hybrid+0x688bd0)
+    #1 0x7f985f4e37aa in vasprintf (/lib/x86_64-linux-gnu/libc.so.6+0x767aa)
+
+Direct leak of 23 byte(s) in 1 object(s) allocated from:
+    #0 0x688820 in malloc (/home/gurumurt/Student-Files/hiwi/db-engine-paradigms/run_hybrid+0x688820)
+    #1 0x7f985f4e37d7 in vasprintf (/lib/x86_64-linux-gnu/libc.so.6+0x767d7)
+
+SUMMARY: AddressSanitizer: 84 byte(s) leaked in 2 allocation(s).
+
+**YET TO BE RESOLVED**
